@@ -425,7 +425,7 @@ const LogViewer: React.FC<LogViewerProps> = ({
         }}
       >
         <div className="w-24 text-gray-500 dark:text-gray-400" title={new Date(log.timestamp).toLocaleString()}>
-          {formatRelativeTime(log.timestamp)}
+          {new Date(log.timestamp).toLocaleString(navigator.language,{"timeZone":"UTC"})+'Z'}
         </div>
         <div className="flex-1 truncate">
           <span className="font-medium">{log.srcDevice}</span>
